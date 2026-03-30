@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import './App.css'
 import EstadosTareas from './components/EstadosTareas'
 
 
@@ -42,15 +41,27 @@ function App() {
   return (
     <>
 
-      <div className="contenedor-input">
-        <h1>TAREAS</h1>
-        <input
-        placeholder="Escribe una tarea"
-          value={nuevaTarea}
-          onChange={(e) => setNuevaTarea(e.target.value)}
-          type="text" />
-          
-        <button className="btn" onClick={() => registrarTarea()} type="button">ENVIAR</button>
+      <div className="header-seccion">
+        <h1 className="titulo-principal">TABLERO DE <span className="text-gradient">TAREAS</span></h1>
+        
+        <div className="contenedor-input-glass">
+          <input
+            className="input-tarea"
+            placeholder="Añadir una nueva tarea..."
+            value={nuevaTarea}
+            onChange={(e) => setNuevaTarea(e.target.value)}
+            onKeyDown={(e) => {
+              if(e.key === 'Enter') registrarTarea();
+            }}
+            type="text" 
+          />
+          <button className="btn-agregar" onClick={registrarTarea} type="button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+            </svg>
+            Agregar
+          </button>
+        </div>
       </div>
       <div >
         <div className='contenedor-estados'>
